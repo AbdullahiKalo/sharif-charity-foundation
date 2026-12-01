@@ -1,13 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sharif Charity Foundation">
-  <circle cx="32" cy="32" r="32" fill="#0a5c36" />
-  <text
-    x="32"
-    y="33"
-    text-anchor="middle"
-    dominant-baseline="central"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="38"
-    font-weight="700"
-    fill="#c9a961"
-  >S</text>
+<!--
+  A simplified mark, not the full logo. At 16x16 the logo's dome, globe, hands
+  and wordmark collapse into mud, so only the dome and crescent survive here.
+-->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 64 64"
+  fill="#0a5c36"
+  role="img"
+  aria-label="Sharif Charity Foundation"
+>
+  <!-- Crescent: a disc minus a second disc nudged down, leaving a cup that opens upward. -->
+  <path
+    fill-rule="evenodd"
+    d="M22.5 12a9.5 9.5 0 1 0 19 0 9.5 9.5 0 1 0-19 0ZM24.5 15.5a7.5 7.5 0 1 0 15 0 7.5 7.5 0 1 0-15 0Z"
+  />
+  <!-- Finial, carrying the crescent down into the dome. -->
+  <rect x="30.25" y="8" width="3.5" height="14" rx="1.2" />
+  <!-- Onion dome: an ogee that swells past the base, then draws back in to a point. -->
+  <path d="M19 50C13 42 14 33 32 22c18 11 19 20 13 28Z" />
+  <!-- Plinth the dome sits on. -->
+  <rect x="14" y="50" width="36" height="8" rx="2" />
 </svg>

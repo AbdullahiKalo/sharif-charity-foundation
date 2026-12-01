@@ -40,12 +40,33 @@ const SCROLLED_THRESHOLD = 12;
       <div
         class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
       >
-        <a routerLink="/" class="group flex flex-col leading-tight" (click)="closeMenu()">
-          <span class="font-serif text-lg font-bold text-primary sm:text-xl lg:text-2xl">
-            {{ 'brand.name' | translate }}
-          </span>
-          <span class="text-[11px] font-medium text-text-muted sm:text-xs">
-            {{ 'brand.tagline' | translate }}
+        <a
+          routerLink="/"
+          class="group flex items-center gap-3 transition-opacity duration-200 hover:opacity-90"
+          (click)="closeMenu()"
+        >
+          <!--
+            The full artistic logo, kept small so it reads as an icon beside the
+            name rather than competing with it. Its own embedded wordmark is
+            illegible at this size by design — the real text next to it carries
+            the readable name. Intrinsic width and height reserve the box before
+            the PNG lands; shrink-0 makes the text absorb any squeeze instead.
+          -->
+          <img
+            src="assets/images/logo-full.png"
+            alt=""
+            width="1182"
+            height="1056"
+            class="h-10 w-auto shrink-0 sm:h-12"
+          />
+          <span class="flex flex-col leading-tight">
+            <span class="font-serif text-lg font-bold text-primary sm:text-xl lg:text-2xl">
+              {{ 'brand.name' | translate }}
+            </span>
+            <!-- Hidden under 640px so the name and the hamburger both keep their room. -->
+            <span class="hidden text-[11px] font-medium text-gold-on-light sm:block sm:text-xs">
+              {{ 'brand.tagline' | translate }}
+            </span>
           </span>
         </a>
 

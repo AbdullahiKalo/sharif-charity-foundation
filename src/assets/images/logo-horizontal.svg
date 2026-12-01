@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img">
+  <title>Sharif Charity Foundation</title>
+  <!--
+    Colours are hard-coded, not CSS variables: a logo has to survive a
+    stylesheet that never arrives. Green #0a5c36, gold #c9a961.
+  -->
+  <!-- Crescent: a disc minus a disc nudged down, leaving a cup that opens upward. -->
+  <path
+    fill="#c9a961"
+    fill-rule="evenodd"
+    d="M34.5 21a9.5 9.5 0 1 0 19 0 9.5 9.5 0 1 0-19 0ZM36.6 24.3a7.4 7.4 0 1 0 14.8 0 7.4 7.4 0 1 0-14.8 0Z"
+  />
+  <!-- Finial, carrying the crescent down into the dome. -->
+  <rect x="42" y="16" width="4" height="16" rx="1.3" fill="#0a5c36" />
+  <!-- Onion dome: an ogee that swells past the base, then draws back in to a point. -->
+  <path fill="#0a5c36" d="M29 64C23 55 24 44 44 32c20 12 21 23 15 32Z" />
+  <!-- Gold baseline, echoing the ribbon in the full logo. -->
+  <rect x="22" y="64" width="44" height="4" rx="2" fill="#c9a961" />
+
+  <!--
+    Baselines 41 and 65 put the block's optical centre on 39.9, matching the
+    icon's 39.75, so icon and type read as one unit.
+  -->
+  <text
+    x="88"
+    y="41"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="38"
+    font-weight="700"
+    letter-spacing="4"
+    fill="#0a5c36"
+  >SHARIF</text>
+  <text
+    x="88"
+    y="65"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="22"
+    font-weight="400"
+    letter-spacing="7.5"
+    fill="#c9a961"
+  >CHARITY</text>
+</svg>
