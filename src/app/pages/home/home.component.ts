@@ -5,7 +5,7 @@ import { ButtonComponent } from '../../shared/components/button.component';
 import { CardComponent } from '../../shared/components/card.component';
 import { PillarCardComponent } from '../../shared/components/pillar-card.component';
 import { PlaceholderPhotoComponent } from '../../shared/components/placeholder-photo.component';
-import { ProgramIconComponent } from '../../shared/components/program-icon.component';
+import { ProgramIconComponent, ProgramId } from '../../shared/components/program-icon.component';
 import {
   ProjectCardComponent,
   ProjectStatus,
@@ -21,7 +21,7 @@ interface ImpactStat {
 
 /** One of the four programmes previewed on the home page. */
 interface ProgramPreview {
-  readonly id: 'orphans' | 'mosques' | 'schools' | 'hadiya';
+  readonly id: ProgramId;
   readonly titleKey: string;
   readonly descriptionKey: string;
   readonly path: string;
@@ -152,7 +152,7 @@ interface FeaturedProject {
           [heading]="'home.programs.heading' | translate"
         />
 
-        <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
           @for (program of programs; track program.id) {
             <app-card
               [title]="program.titleKey | translate"
@@ -276,6 +276,12 @@ export class HomeComponent implements OnInit {
       titleKey: 'programs.hadiya.title',
       descriptionKey: 'programs.hadiya.shortDescription',
       path: '/programs/hadiya',
+    },
+    {
+      id: 'water',
+      titleKey: 'programs.water.title',
+      descriptionKey: 'programs.water.shortDescription',
+      path: '/programs/water',
     },
   ];
 

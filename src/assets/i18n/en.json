@@ -32,6 +32,10 @@
       "title": "Ramadan & Eid Hadiya",
       "description": "Food parcels sized to the household and delivered to the door through Ramadan, with clothing and gifts for children on Eid."
     },
+    "water": {
+      "title": "Clean Water",
+      "description": "Hand-pumped wells, mechanised boreholes and pump-and-tank systems, sited with the community, built by local labour and maintained for years after handover."
+    },
     "projects": {
       "title": "Our Projects",
       "description": "Mosques, schools, wells and distributions delivered by Sharif Charity Foundation, filterable by program and by delivery status."
@@ -350,6 +354,57 @@
       },
       "ctaHeading": "Feed a household this Ramadan",
       "ctaDescription": "One parcel, ten parcels or a whole community. Contact us before Ramadan and we will tell you exactly where your giving will land."
+    },
+    "water": {
+      "title": "Clean Water",
+      "shortDescription": "Wells, boreholes and pumps that put clean water within reach of every village we serve.",
+      "overviewDescription": "Wells, boreholes and pumps that put clean, reliable water within reach of villages across northern Nigeria.",
+      "subheading": "Wells, boreholes and pumps that keep running long after the handover.",
+      "photoLabel": "Clean water photo coming soon",
+      "aboutHeading": "A gift that outlasts the giver",
+      "aboutOne": "Across northern Nigeria, millions of families walk hours each day for water that is never safe to drink. Women and girls carry the heaviest burden — hours spent fetching water are hours not spent in school, in work, in rest. And the water they bring home is often the reason the child they came home to falls ill.",
+      "aboutTwo": "We build at three scales. A hand-pumped tuka-tuka well for a small community where the water table is shallow. A mechanised borehole where the water sits deeper and the village is larger. A surface pump and storage tank where distribution is the harder problem than extraction. The scale matches the need — we do not build a borehole where a well suffices, nor a well where a borehole is what the ground requires.",
+      "aboutThree": "Every project is sited with community input, built by local labour, and handed to a local committee that maintains it. We return to each site at least twice a year for the first three years, and once a year after that. A well we built ten years ago is still our responsibility — because a well that dries out and is not repaired teaches a community that charity cannot be trusted. We refuse that lesson.",
+      "stepsHeading": "From survey to the tenth-year check-up",
+      "steps": {
+        "assessment": {
+          "title": "Site assessment",
+          "description": "Hydrogeology survey, community meetings, and a clear decision on whether a well, a borehole, or a pump-and-tank setup is the right answer for this site."
+        },
+        "construction": {
+          "title": "Construction",
+          "description": "Local labour where possible, professional drilling where needed. Pump quality matched to the size of the community."
+        },
+        "handover": {
+          "title": "Community handover",
+          "description": "A maintenance committee is formed and trained before we leave. Spare parts and the first year's maintenance fund are handed over with the keys."
+        },
+        "care": {
+          "title": "Ongoing care",
+          "description": "Twice-yearly visits for the first three years, then annual check-ups. A well we built ten years ago is still our responsibility."
+        }
+      },
+      "impactHeading": "Impact so far",
+      "stats": {
+        "wells": {
+          "value": "—",
+          "label": "Wells completed"
+        },
+        "villages": {
+          "value": "—",
+          "label": "Villages served"
+        },
+        "people": {
+          "value": "—",
+          "label": "People with daily clean water"
+        },
+        "maintenance": {
+          "value": "—",
+          "label": "Years of maintenance so far"
+        }
+      },
+      "ctaHeading": "Fund a well in your name",
+      "ctaDescription": "Clean water is the Sadaqah Jariyah that keeps giving. Contact us to fund a well, a borehole, or a village-scale water project."
     }
   },
   "projects": {
@@ -377,6 +432,7 @@
       "all": "All",
       "mosques": "Mosques",
       "schools": "Schools",
+      "water": "Water",
       "orphans": "Orphan Support",
       "hadiya": "Ramadan & Eid"
     },

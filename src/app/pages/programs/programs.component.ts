@@ -107,5 +107,11 @@ export class ProgramsComponent implements OnInit {
       descriptionKey: 'programs.hadiya.overviewDescription',
       path: '/programs/hadiya',
     },
+    {
+      id: 'water',
+      titleKey: 'programs.water.title',
+      descriptionKey: 'programs.water.overviewDescription',
+      path: '/programs/water',
+    },
   ];
 }

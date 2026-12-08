@@ -40,6 +40,11 @@ export const routes: Routes = [
           import('./pages/programs/hadiya/hadiya.component').then((m) => m.HadiyaComponent),
       },
       {
+        path: 'programs/water',
+        loadComponent: () =>
+          import('./pages/programs/water/water.component').then((m) => m.WaterComponent),
+      },
+      {
         path: 'donate',
         loadComponent: () =>
           import('./pages/donate/donate.component').then((m) => m.DonateComponent),

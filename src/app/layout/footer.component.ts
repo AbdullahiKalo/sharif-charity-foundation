@@ -194,5 +194,6 @@ export class FooterComponent {
     { key: 'programs.mosques.title', path: '/programs/mosques' },
     { key: 'programs.schools.title', path: '/programs/schools' },
     { key: 'programs.hadiya.title', path: '/programs/hadiya' },
+    { key: 'programs.water.title', path: '/programs/water' },
   ];
 }

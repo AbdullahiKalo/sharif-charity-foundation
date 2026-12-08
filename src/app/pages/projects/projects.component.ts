@@ -28,6 +28,9 @@ const FILTERS: readonly Filter[] = [
   { id: 'all', labelKey: 'projects.filters.all' },
   { id: 'mosques', labelKey: 'projects.filters.mosques' },
   { id: 'schools', labelKey: 'projects.filters.schools' },
+  // No water projects are in the list yet, so this chip returns an empty grid
+  // until the first well is added. The order mirrors the programs elsewhere.
+  { id: 'water', labelKey: 'projects.filters.water' },
   { id: 'orphans', labelKey: 'projects.filters.orphans' },
   { id: 'hadiya', labelKey: 'projects.filters.hadiya' },
   // Status chips reuse the badge labels, so a status is named once site-wide.
@@ -41,7 +44,7 @@ const PROJECTS: readonly Project[] = [
   { id: 'rahma', category: 'schools', status: 'ongoing', fundingPercent: 65 },
   { id: 'ramadanFood', category: 'hadiya', status: 'completed', fundingPercent: null },
   { id: 'orphanCohort', category: 'orphans', status: 'ongoing', fundingPercent: 40 },
-  { id: 'yobeWell', category: 'mosques', status: 'planning', fundingPercent: 15 },
+  { id: 'yobeWell', category: 'water', status: 'planning', fundingPercent: 15 },
   { id: 'eidClothing', category: 'hadiya', status: 'completed', fundingPercent: null },
   { id: 'bauchiGirls', category: 'schools', status: 'ongoing', fundingPercent: 78 },
   { id: 'zariaRebuild', category: 'mosques', status: 'completed', fundingPercent: null },

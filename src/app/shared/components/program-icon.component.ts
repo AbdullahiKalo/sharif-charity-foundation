@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
 
-export type ProgramId = 'orphans' | 'mosques' | 'schools' | 'hadiya';
+export type ProgramId = 'orphans' | 'mosques' | 'schools' | 'hadiya' | 'water';
 
-/** The line icon for one of the four programs. Colour comes from the parent. */
+/** The line icon for one of the five programs. Colour comes from the parent. */
 @Component({
   selector: 'app-program-icon',
   standalone: true,
@@ -60,6 +60,22 @@ export type ProgramId = 'orphans' | 'mosques' | 'schools' | 'hadiya';
           <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2.5Z" />
         </svg>
       }
+      @case ('water') {
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          [class]="sizeClass()"
+          aria-hidden="true"
+        >
+          <path d="M12 2.5C8 8.3 6 12 6 14.8a6 6 0 0 0 12 0c0-2.8-2-6.5-6-12.3Z" />
+        </svg>
+      }
+      <!-- hadiya, the gift box -->
       @default {
         <svg
           xmlns="http://www.w3.org/2000/svg"
