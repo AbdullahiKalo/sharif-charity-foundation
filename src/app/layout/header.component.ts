@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { UiStateService } from '../core/services/ui-state.service';
 
 /** A single entry in the primary navigation. */
 interface NavLink {
@@ -119,71 +120,87 @@ const SCROLLED_THRESHOLD = 12;
           </button>
         </div>
       </div>
-
-      @if (menuOpen()) {
-        <div
-          id="mobile-menu"
-          class="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          [attr.aria-label]="'nav.menu' | translate"
-        >
-          <div class="flex items-center justify-between border-b border-border-soft px-4 py-3">
-            <span class="font-serif text-lg font-bold text-primary">
-              {{ 'brand.name' | translate }}
-            </span>
-            <button
-              #closeButton
-              type="button"
-              class="inline-flex h-11 w-11 items-center justify-center rounded-md text-primary transition-colors hover:bg-bg-warm"
-              [attr.aria-label]="'nav.close' | translate"
-              (click)="closeMenu()"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                class="h-6 w-6"
-                aria-hidden="true"
-              >
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            </button>
-          </div>
-
-          <nav class="flex-1 px-4 py-4" [attr.aria-label]="'nav.primary' | translate">
-            <ul class="flex flex-col">
-              @for (link of navLinks; track link.path) {
-                <li class="border-b border-border-soft last:border-b-0">
-                  <a
-                    [routerLink]="link.path"
-                    routerLinkActive="text-primary"
-                    [routerLinkActiveOptions]="{ exact: link.exact }"
-                    class="block py-4 text-lg font-medium text-text-body transition-colors hover:text-primary"
-                    (click)="closeMenu()"
-                  >
-                    {{ link.key | translate }}
-                  </a>
-                </li>
-              }
-            </ul>
-          </nav>
-
-          <div class="px-4 pb-8 pt-2">
-            <a
-              routerLink="/donate"
-              class="block rounded-full bg-gold px-6 py-4 text-center text-base font-semibold text-primary-dark transition-colors hover:bg-gold-dark"
-              (click)="closeMenu()"
-            >
-              {{ 'nav.donate' | translate }}
-            </a>
-          </div>
-        </div>
-      }
     </header>
+
+    <!--
+      The overlay is a sibling of <header>, never a child, and that placement is
+      load-bearing. Once scrolled, <header> carries backdrop-blur, and any
+      non-none backdrop-filter makes an element the containing block for its
+      fixed-position descendants. Nested inside, "fixed inset-0" would resolve
+      against the ~72px header box instead of the viewport, so the panel
+      collapsed to a strip and the nav items scrolled out of sight. Out here the
+      host is only sticky, which creates no containing block, so inset-0 is the
+      viewport at every scroll position.
+    -->
+    @if (menuOpen()) {
+      <div
+        id="mobile-menu"
+        class="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white lg:hidden"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="'nav.menu' | translate"
+      >
+        <div class="flex items-center justify-between border-b border-border-soft px-4 py-3">
+          <span class="font-serif text-lg font-bold text-primary">
+            {{ 'brand.name' | translate }}
+          </span>
+          <button
+            #closeButton
+            type="button"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-md text-primary transition-colors hover:bg-bg-warm"
+            [attr.aria-label]="'nav.close' | translate"
+            (click)="closeMenu()"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              class="h-6 w-6"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="flex-1 px-4 py-4" [attr.aria-label]="'nav.primary' | translate">
+          <ul class="flex flex-col">
+            @for (link of navLinks; track link.path) {
+              <li class="border-b border-border-soft last:border-b-0">
+                <!--
+                  Resting green, hover gold-on-light, current page gold-on-light
+                  plus a heavier weight. The desktop nav separates the three the
+                  same way; it just starts from muted body text, which would be
+                  too quiet at this size.
+                -->
+                <a
+                  [routerLink]="link.path"
+                  routerLinkActive="font-semibold text-gold-on-light"
+                  [routerLinkActiveOptions]="{ exact: link.exact }"
+                  class="block py-4 text-lg font-medium text-primary transition-colors hover:text-gold-on-light"
+                  (click)="closeMenu()"
+                >
+                  {{ link.key | translate }}
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+
+        <div class="px-4 pb-8 pt-2">
+          <a
+            routerLink="/donate"
+            class="block rounded-full bg-gold px-6 py-4 text-center text-base font-semibold text-primary-dark transition-colors hover:bg-gold-dark"
+            (click)="closeMenu()"
+          >
+            {{ 'nav.donate' | translate }}
+          </a>
+        </div>
+      </div>
+    }
   `,
 })
 export class HeaderComponent {
@@ -198,7 +215,12 @@ export class HeaderComponent {
     { key: 'nav.contact', path: '/contact', exact: false },
   ];
 
-  readonly menuOpen = signal(false);
+  /**
+   * Held in UiStateService rather than locally so the WhatsApp bubble can read
+   * the same signal without the two components knowing about each other. The
+   * header is still the only writer.
+   */
+  readonly menuOpen = inject(UiStateService).mobileMenuOpen;
 
   /** True once the page has scrolled past {@link SCROLLED_THRESHOLD}. */
   private readonly scrolled = signal(false);
